@@ -1,0 +1,6 @@
+{
+  "name": "BaraPro",
+  "description": "Plateforme de gestion RH, paie en FCFA, stock, comptabilité SYSCOHADA et guérite pour les PME d’Afrique francophone, conçue par Smith Rabe à Pointe-Noire.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
