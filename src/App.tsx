@@ -92,11 +92,11 @@ export default function App() {
         href={buildWhatsAppUrl(DEFAULT_DEMO_MESSAGE)}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed right-4 bottom-4 z-30 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[var(--brand-hover)]"
+        className="fixed right-3 bottom-3 z-30 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[var(--brand-hover)] sm:right-4 sm:bottom-4 sm:px-5"
         style={{ marginBottom: 'env(safe-area-inset-bottom, 0px)' }}
         aria-label="Écrire à Smith Rabe sur WhatsApp"
       >
-        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
         WhatsApp
       </a>
     </div>

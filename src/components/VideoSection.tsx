@@ -13,7 +13,7 @@ export function VideoSection({ videoRef, onJumpToTime }: VideoSectionProps) {
       id="video"
       className="border-t border-[var(--line)] bg-[var(--surface-subtle)] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="max-w-2xl">
           <h2 className="text-[clamp(1.85rem,3.6vw,2.6rem)] font-bold leading-tight text-[var(--ink)]">
             Qui peut voir quoi ? Jugez vous-même.
@@ -39,24 +39,28 @@ export function VideoSection({ videoRef, onJumpToTime }: VideoSectionProps) {
         </div>
 
         {/* Interactive chapter jump controls */}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="mr-2 text-xs font-medium text-[var(--muted)]">
-            Aller à :
-          </span>
-          {VIDEO_CHAPTERS.map((chapter) => (
-            <button
-              key={chapter.time}
-              type="button"
-              onClick={() => onJumpToTime(chapter.time)}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
-            >
-              <Play className="h-3 w-3" aria-hidden="true" />
-              <span>{chapter.label}</span>
-              <span className="font-mono tabular-nums text-[var(--muted)]">
-                {formatTime(chapter.time)}
-              </span>
-            </button>
-          ))}
+        <div className="mt-5">
+          <p className="mb-2 text-xs font-medium text-[var(--muted)]">
+            Aller à un chapitre :
+          </p>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            {VIDEO_CHAPTERS.map((chapter) => (
+              <button
+                key={chapter.time}
+                type="button"
+                onClick={() => onJumpToTime(chapter.time)}
+                className="inline-flex min-w-0 items-center justify-between gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] sm:justify-start sm:whitespace-nowrap sm:px-3 sm:py-1.5"
+              >
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <Play className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{chapter.label}</span>
+                </span>
+                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--muted)]">
+                  {formatTime(chapter.time)}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

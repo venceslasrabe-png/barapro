@@ -94,11 +94,11 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
       id="matrice"
       className="border-t border-[var(--line)] bg-[var(--bg)] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header & mode switcher */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-[clamp(1.85rem,3.6vw,2.6rem)] font-bold leading-tight text-[var(--ink)]">
+          <div className="min-w-0 max-w-2xl">
+            <h2 className="text-[clamp(1.75rem,5vw,2.6rem)] font-bold leading-tight text-[var(--ink)]">
               Explorez la matrice des accès
             </h2>
             <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">
@@ -110,7 +110,7 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
           <div
             role="tablist"
             aria-label="Mode d’affichage de la matrice"
-            className="inline-flex shrink-0 self-start rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-1 lg:self-auto"
+            className="grid w-full grid-cols-3 rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:w-auto sm:shrink-0 sm:self-start lg:self-auto"
           >
             <button
               type="button"
@@ -120,13 +120,13 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                 setViewMode('role');
                 setQuery('');
               }}
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium transition-colors sm:px-3.5 sm:text-sm ${
                 viewMode === 'role'
                   ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
                   : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
-              <UserCheck className="h-4 w-4" aria-hidden="true" />
+              <UserCheck className="hidden h-4 w-4 sm:inline" aria-hidden="true" />
               Par rôle
             </button>
             <button
@@ -137,13 +137,13 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                 setViewMode('rubrique');
                 setQuery('');
               }}
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium transition-colors sm:px-3.5 sm:text-sm ${
                 viewMode === 'rubrique'
                   ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
                   : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
-              <Layers className="h-4 w-4" aria-hidden="true" />
+              <Layers className="hidden h-4 w-4 sm:inline" aria-hidden="true" />
               Par rubrique
             </button>
             <button
@@ -151,14 +151,15 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
               role="tab"
               aria-selected={viewMode === 'overview'}
               onClick={() => setViewMode('overview')}
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-xs font-medium transition-colors sm:px-3.5 sm:text-sm ${
                 viewMode === 'overview'
                   ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
                   : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
-              <Grid3X3 className="h-4 w-4" aria-hidden="true" />
-              Tableau 16 × 11
+              <Grid3X3 className="hidden h-4 w-4 sm:inline" aria-hidden="true" />
+              <span className="sm:hidden">Tableau</span>
+              <span className="hidden sm:inline">Tableau 16 × 11</span>
             </button>
           </div>
         </div>
@@ -167,7 +168,7 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
         {viewMode === 'role' && (
           <div className="mt-8 grid gap-6 lg:grid-cols-12">
             {/* Role list selector */}
-            <div className="flex flex-row gap-1.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0">
+            <div className="flex min-w-0 flex-row gap-1.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0">
               {ROLES.map((role, idx) => {
                 const isSelected = role.id === selectedRoleId;
                 const count = RUBRIQUES.filter(
@@ -201,8 +202,8 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
             </div>
 
             {/* Selected role permissions breakdown */}
-            <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_10px_36px_rgba(17,17,16,0.04)] lg:col-span-8 dark:shadow-none">
-              <div className="flex flex-col gap-4 border-b border-[var(--line)] bg-[var(--surface-subtle)] p-5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_10px_36px_rgba(17,17,16,0.04)] lg:col-span-8 dark:shadow-none">
+              <div className="flex flex-col gap-4 border-b border-[var(--line)] bg-[var(--surface-subtle)] p-4 sm:flex-row sm:items-start sm:justify-between sm:p-5">
                 <div>
                   <p className="text-xs font-medium text-[var(--muted)]">
                     Rôle {selectedRoleIndex + 1}/{ROLES.length} ·{' '}
@@ -222,9 +223,9 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                 <button
                   type="button"
                   onClick={() => onJumpToTime(selectedRole.videoTimestamp)}
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                  className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)] sm:w-auto"
                 >
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Extrait {formatTime(selectedRole.videoTimestamp)}
                 </button>
               </div>
@@ -256,7 +257,7 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                 </label>
               </div>
 
-              <div className="grid gap-x-6 gap-y-2 p-5 sm:grid-cols-2">
+              <div className="grid gap-x-6 gap-y-2 p-4 sm:grid-cols-2 sm:p-5">
                 {visibleRoleRubriques.length === 0 ? (
                   <p className="col-span-full py-6 text-center text-sm text-[var(--muted)]">
                     Aucune rubrique ne correspond à ce filtre.
@@ -277,15 +278,15 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                           setQuery('');
                         }}
                         title={`Voir qui accède à « ${rubrique} »`}
-                        className={`flex items-center justify-between gap-3 border-b border-[var(--line)] py-2.5 text-left transition-colors hover:text-[var(--brand)] last:border-b-0 ${
+                        className={`flex min-w-0 items-center justify-between gap-2 border-b border-[var(--line)] py-2.5 text-left transition-colors hover:text-[var(--brand)] last:border-b-0 ${
                           isBlocked ? 'opacity-70' : ''
                         }`}
                       >
-                        <span className="text-sm font-medium text-[var(--ink)]">
+                        <span className="min-w-0 truncate text-sm font-medium text-[var(--ink)]">
                           {rubrique}
                         </span>
                         <span
-                          className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold ${level.bgClass} ${level.textClass}`}
+                          className={`shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold sm:px-2.5 sm:text-xs ${level.bgClass} ${level.textClass}`}
                         >
                           {level.label}
                         </span>
@@ -305,7 +306,7 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
         {viewMode === 'rubrique' && (
           <div className="mt-8 grid gap-6 lg:grid-cols-12">
             {/* Rubrique selector */}
-            <div className="flex flex-row gap-1.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0">
+            <div className="flex min-w-0 flex-row gap-1.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0">
               {RUBRIQUES.map((rubrique) => {
                 const isSelected = rubrique === selectedRubrique;
                 const count = ROLES.filter(
@@ -334,8 +335,8 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
             </div>
 
             {/* Who can access this rubrique */}
-            <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_10px_36px_rgba(17,17,16,0.04)] lg:col-span-8 dark:shadow-none">
-              <div className="border-b border-[var(--line)] bg-[var(--surface-subtle)] p-5">
+            <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_10px_36px_rgba(17,17,16,0.04)] lg:col-span-8 dark:shadow-none">
+              <div className="border-b border-[var(--line)] bg-[var(--surface-subtle)] p-4 sm:p-5">
                 <p className="text-xs font-medium text-[var(--muted)]">
                   Rubrique sélectionnée ·{' '}
                   <span className="tabular-nums">
@@ -377,7 +378,7 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                 </label>
               </div>
 
-              <div className="grid gap-x-6 gap-y-1 p-5 sm:grid-cols-2">
+              <div className="grid gap-x-6 gap-y-1 p-4 sm:grid-cols-2 sm:p-5">
                 {visibleRolesForRubrique.length === 0 ? (
                   <p className="col-span-full py-6 text-center text-sm text-[var(--muted)]">
                     Aucun rôle ne correspond à ce filtre.
@@ -397,15 +398,15 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
                           setViewMode('role');
                           setQuery('');
                         }}
-                        className={`flex items-center justify-between gap-3 border-b border-[var(--line)] py-3 text-left transition-colors hover:text-[var(--brand)] last:border-b-0 ${
+                        className={`flex min-w-0 items-center justify-between gap-2 border-b border-[var(--line)] py-3 text-left transition-colors hover:text-[var(--brand)] last:border-b-0 ${
                           isBlocked ? 'opacity-65' : ''
                         }`}
                       >
-                        <span className="truncate text-sm font-medium text-[var(--ink)]">
+                        <span className="min-w-0 truncate text-sm font-medium text-[var(--ink)]">
                           {role.name}
                         </span>
                         <span
-                          className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold ${level.bgClass} ${level.textClass}`}
+                          className={`shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold sm:px-2.5 sm:text-xs ${level.bgClass} ${level.textClass}`}
                         >
                           {level.label}
                         </span>
@@ -419,7 +420,7 @@ export function AccessMatrix({ onJumpToTime }: AccessMatrixProps) {
         )}
 
         {viewMode === 'overview' && (
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_10px_36px_rgba(17,17,16,0.04)] dark:shadow-none">
+          <div className="mt-8 min-w-0 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_10px_36px_rgba(17,17,16,0.04)] dark:shadow-none">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[920px] border-collapse text-left text-xs">
                 <thead>

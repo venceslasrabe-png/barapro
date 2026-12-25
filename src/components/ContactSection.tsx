@@ -93,9 +93,9 @@ export function ContactSection() {
       id="contact"
       className="border-t border-[var(--line)] bg-[var(--bg)] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-5">
             <h2 className="text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-[1.06] text-[var(--ink)]">
               Montrez-moi votre casse-tête.
             </h2>
@@ -151,7 +151,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[0_10px_36px_rgba(17,17,16,0.05)] sm:p-8 lg:col-span-7 dark:shadow-none">
+          <div className="min-w-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-[0_10px_36px_rgba(17,17,16,0.05)] sm:p-8 lg:col-span-7 dark:shadow-none">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -198,7 +198,7 @@ export function ContactSection() {
               <p className="text-sm font-medium text-[var(--ink)]">
                 Nombre d’utilisateurs envisagé
               </p>
-              <div className="mt-2 inline-flex flex-wrap rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-1">
+              <div className="mt-2 grid w-full grid-cols-4 rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-1 sm:inline-flex sm:w-auto">
                 {TEAM_SIZES.map((size) => {
                   const active = size === teamSize;
                   return (
@@ -207,7 +207,7 @@ export function ContactSection() {
                       type="button"
                       onClick={() => setTeamSize(size)}
                       aria-pressed={active}
-                      className={`whitespace-nowrap rounded-md px-3.5 py-1.5 font-mono text-xs font-medium tabular-nums transition-colors ${
+                      className={`whitespace-nowrap rounded-md px-2 py-2 font-mono text-xs font-medium tabular-nums transition-colors sm:px-3.5 sm:py-1.5 ${
                         active
                           ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
                           : 'text-[var(--muted)] hover:text-[var(--ink)]'
@@ -233,7 +233,7 @@ export function ContactSection() {
                       type="button"
                       onClick={() => toggleModule(mod.id)}
                       aria-pressed={active}
-                      className={`whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`max-w-full rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                         active
                           ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--ink)]'
                           : 'border-[var(--line)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--ink)]'
@@ -261,47 +261,49 @@ export function ContactSection() {
               </p>
             )}
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <a
                 href={buildWhatsAppUrl(composedMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)]"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Envoyer sur WhatsApp
               </a>
 
-              <a
-                href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                  'Démonstration BaraPro',
-                )}&body=${encodeURIComponent(composedMessage)}`}
-                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]/40"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Par e-mail
-              </a>
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+                <a
+                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
+                    'Démonstration BaraPro',
+                  )}&body=${encodeURIComponent(composedMessage)}`}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]/40"
+                >
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Par e-mail
+                </a>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
-              >
-                {copied ? (
-                  <>
-                    <Check
-                      className="h-4 w-4 text-[#1b6137] dark:text-[#98dfb3]"
-                      aria-hidden="true"
-                    />
-                    Message copié
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" aria-hidden="true" />
-                    Copier
-                  </>
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--line)] px-3 py-2.5 text-sm font-medium text-[var(--muted)] transition-colors hover:border-[var(--ink)]/30 hover:text-[var(--ink)] sm:border-transparent"
+                >
+                  {copied ? (
+                    <>
+                      <Check
+                        className="h-4 w-4 shrink-0 text-[#1b6137] dark:text-[#98dfb3]"
+                        aria-hidden="true"
+                      />
+                      Copié
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      Copier
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>

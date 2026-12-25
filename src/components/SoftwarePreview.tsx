@@ -189,22 +189,22 @@ export function SoftwarePreview() {
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_12px_40px_rgba(17,17,16,0.06)] dark:shadow-none">
+    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_12px_40px_rgba(17,17,16,0.06)] dark:shadow-none">
       {/* Window header bar */}
-      <div className="border-b border-[var(--line)] bg-[var(--surface-subtle)] px-5 pt-4 pb-0">
-        <div className="mb-3 flex items-center justify-between gap-4">
+      <div className="border-b border-[var(--line)] bg-[var(--surface-subtle)] px-4 pt-4 pb-0 sm:px-5">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <p className="text-sm font-semibold text-[var(--ink)]">
             Aperçu interactif
           </p>
           <span className="shrink-0 text-xs text-[var(--muted)]">
-            Testez chaque module
+            4 modules
           </span>
         </div>
 
         <div
           role="tablist"
           aria-label="Aperçu des rubriques BaraPro"
-          className="-mb-px flex gap-1 overflow-x-auto"
+          className="-mb-px grid grid-cols-4 gap-0.5 sm:flex sm:gap-1"
         >
           {TABS.map((tab) => {
             const isSelected = tab.key === activeKey;
@@ -217,13 +217,20 @@ export function SoftwarePreview() {
                 aria-selected={isSelected}
                 aria-controls={`panel-${tab.key}`}
                 onClick={() => setActiveKey(tab.key)}
-                className={`shrink-0 whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                className={`min-w-0 whitespace-nowrap border-b-2 px-1 py-2.5 text-center text-xs font-medium transition-colors sm:shrink-0 sm:px-3.5 sm:text-sm ${
                   isSelected
                     ? 'border-[var(--brand)] text-[var(--ink)]'
                     : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                {tab.label}
+                {tab.key === 'comptabilite' ? (
+                  <>
+                    <span className="sm:hidden">Compta</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
+                  </>
+                ) : (
+                  tab.label
+                )}
               </button>
             );
           })}
@@ -235,7 +242,7 @@ export function SoftwarePreview() {
         role="tabpanel"
         id={`panel-${activeKey}`}
         aria-labelledby={`tab-${activeKey}`}
-        className="flex flex-1 flex-col justify-between p-5"
+        className="flex min-w-0 flex-1 flex-col justify-between p-4 sm:p-5"
       >
         {activeKey === 'paie' && (
           <div>
@@ -397,17 +404,17 @@ export function SoftwarePreview() {
 
         {activeKey === 'comptabilite' && (
           <div>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <p className="text-sm text-[var(--muted)]">
                 Écritures équilibrées au plan SYSCOHADA.
               </p>
-              <div className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-0.5">
+              <div className="grid w-full grid-cols-2 rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-0.5 sm:inline-flex sm:w-auto">
                 {JOURNAL_ENTRIES.map((entry) => (
                   <button
                     key={entry.id}
                     type="button"
                     onClick={() => setEntryId(entry.id)}
-                    className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`min-w-0 truncate rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
                       entry.id === entryId
                         ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
                         : 'text-[var(--muted)] hover:text-[var(--ink)]'
@@ -469,17 +476,17 @@ export function SoftwarePreview() {
 
         {activeKey === 'guerite' && (
           <div>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <p className="text-sm text-[var(--muted)]">
                 Cliquez sur un statut pour enregistrer une sortie ou un retour.
               </p>
-              <div className="inline-flex rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-0.5">
+              <div className="grid w-full grid-cols-3 rounded-lg border border-[var(--line)] bg-[var(--surface-subtle)] p-0.5 sm:inline-flex sm:w-auto">
                 {(['tous', 'Sur place', 'Sorti'] as const).map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => setGateFilter(option)}
-                    className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
                       gateFilter === option
                         ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
                         : 'text-[var(--muted)] hover:text-[var(--ink)]'
